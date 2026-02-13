@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireGuard - Detection</title>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <a href="/" class="back-btn">← Back</a>
+
+    <div id="detection-container">
+        <h1>Detecting...</h1>
+        <p>Welcome, {{ name }}</p>
+        <img id="video-feed" src="{{ url_for('video_feed') }}">
+        <p id="status-text">Status: Safe</p>
+    </div>
+
+    <!-- Alert Overlay -->
+    <div id="alert-overlay" class="alert-overlay"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        // Start polling for fire detection
+        startDetection();
+    </script>
+</body>
+
+</html>
